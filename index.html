@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>CPU Scheduling Simulator</h1>
+        <p class="muted">Simulate FCFS, SJF, Priority, and Round Robin</p>
+      </header>
+
+      <main>
+        <section class="controls card">
+          <div class="row">
+            <label for="algorithm">Algorithm</label>
+            <select id="algorithm">
+              <option value="fcfs">FCFS</option>
+              <option value="sjf">SJF (non-preemptive)</option>
+              <option value="priority">Priority (non-preemptive)</option>
+              <option value="rr">Round Robin</option>
+            </select>
+            <label for="quantum" id="quantum-label" class="hidden">Quantum (ms)</label>
+            <input id="quantum" class="hidden" type="number" min="1" value="2" />
+          </div>
+
+          <div class="row">
+            <label for="process-count">Processes</label>
+            <input id="process-count" type="number" min="1" max="12" value="4" />
+            <button id="generate">Generate</button>
+            <button id="add-process">+ Add</button>
+            <button id="simulate" class="primary">Simulate</button>
+            <button id="clear">Clear Results</button>
+          </div>
+
+          <div class="process-headers">
+            <span>PID</span>
+            <span>Arrival</span>
+            <span>Burst</span>
+            <span>Priority</span>
+            <span></span>
+          </div>
+          <div id="processes-area" class="processes"></div>
+        </section>
+
+        <section class="results card">
+          <h2>Results</h2>
+          <div id="gantt-container">
+            <div id="gantt" class="gantt"></div>
+            <div id="gantt-timeline" class="gantt-timeline"></div>
+          </div>
+          <table id="metrics" class="metrics">
+            <thead>
+              <tr><th>PID</th><th>Arrival</th><th>Burst</th><th>Priority</th><th>CT</th><th>TAT</th><th>WT</th></tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+              <tr><td colspan="4">Average</td><td id="avg-ct">-</td><td id="avg-tat">-</td><td id="avg-wt">-</td></tr>
+            </tfoot>
+          </table>
+        </section>
+      </main>
+
+      <footer>
+        <small></small>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
